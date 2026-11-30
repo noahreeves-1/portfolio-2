@@ -7,7 +7,7 @@ export function Travel() {
   const count = TRAVEL.visited.length;
   const names = TRAVEL.visited.map((country) => country.name).join(", ");
   return (
-    <section className="m-sec">
+    <section className="m-sec m-travel">
       <SectionHead icon="globe" title={TRAVEL.title} />
       <p className="m-line">
         <span className="m-fig">{count}</span> countries so far.

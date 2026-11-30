@@ -83,3 +83,9 @@ Based on analysis, here's how existing assets would be organized:
 - Focus on organization for new assets first
 - Migration can happen organically as code is updated
 - Maintains stability while improving organization
+## Portfolio imagery
+
+- `images/profile/` contains Noah’s booking headshot, the mountain photo for My approach, and the Muffin booth photo from LA Tech Week.
+- `images/projects/` contains product imagery for Dx-Chart, Conin, Crawler, Knoxlabs, Muffin, and ClearThinker. The Knoxlabs cover is an optimized copy of the original in-progress order dashboard with order identifiers and shipping details masked.
+- `images/studio/` contains the silent H.264 particle animation and its matching poster. The five specialty images are original generated illustrations. The chrome still and grain texture are used elsewhere on the site.
+- `logos/companies/wafd-bank.svg` is WaFd Bank’s wordmark. This folder also holds the BumpSeat iOS wordmark and a transparent version of the HeyMe admin app’s mark.
