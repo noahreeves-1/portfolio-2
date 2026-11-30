@@ -1,11 +1,9 @@
+import Image from "next/image";
 import type { Entry } from "../../content";
 import { StackChips } from "./StackChips";
 
 export const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-// One line of experience: a name, a date, one sentence, the stack. The whole
-// row is a link to the product's own site when there is one. Current work gets
-// the green dot and a bolder name.
 export function EntryRow({ entry }: { readonly entry: Entry }) {
   const className = entry.current ? "m-row m-now" : "m-row";
   const body = (
@@ -27,11 +25,21 @@ export function EntryRow({ entry }: { readonly entry: Entry }) {
     </>
   );
 
-  return entry.url ? (
-    <a className={className} href={entry.url} {...EXTERNAL}>
-      {body}
-    </a>
-  ) : (
-    <div className={className}>{body}</div>
+  return (
+    <div className={className}>
+      {entry.url ? <a className="block" href={entry.url} {...EXTERNAL}>{body}</a> : body}
+      {entry.clients && (
+        <figure className="entry-clients">
+          <figcaption>Clients at {entry.name}</figcaption>
+          <ul>
+            {entry.clients.map(({ name, src }) => (
+              <li key={name}>
+                <Image className="consulting-mark" src={src} alt={name} width={112} height={36} sizes="112px" />
+              </li>
+            ))}
+          </ul>
+        </figure>
+      )}
+    </div>
   );
 }

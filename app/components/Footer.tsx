@@ -1,31 +1,40 @@
-import { FOOTER, SITE } from "../content";
-import { EXTERNAL } from "./lib/EntryRow";
+import Link from "next/link";
+import { CAL_URL, FOOTER, INTRO, SITE, WRITING } from "../content";
 
-// Closing line, profiles, and a favorite quote as the sign-off. Server component,
-// so the year renders on the server with no hydration concern.
 export function Footer() {
-  const year = new Date().getFullYear();
   return (
-    <footer className="m-foot">
-      <p className="m-foot-big">
-        {FOOTER.lead}{" "}
-        <a href={FOOTER.cta.href} {...EXTERNAL}>
-          {FOOTER.cta.label}
-        </a>
-      </p>
-      <div className="m-foot-links">
-        {FOOTER.socials.map((social) => (
-          <a key={social.href} href={social.href} {...EXTERNAL}>
-            {social.label}
+    <footer id="contact" className="site-footer frame">
+      <div className="footer-top">
+        <div>
+          <p className="eyebrow">Get in touch</p>
+          <h2>Let’s talk.</h2>
+          <a className="button-light" href={CAL_URL}>
+            {INTRO.cta.label} <span aria-hidden="true">↗</span>
           </a>
-        ))}
+        </div>
+        <nav aria-label="Footer navigation">
+          <Link href="/">Home</Link>
+          <Link href="/work">Work</Link>
+          <Link href="/about">About</Link>
+          {WRITING.length > 0 && <Link href="/#writing">Writing</Link>}
+        </nav>
+        <div className="social-links">
+          {FOOTER.socials.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
       </div>
-      <p className="m-quote">
-        <q>{FOOTER.quote.text}</q> <cite>{FOOTER.quote.by}</cite>
-      </p>
-      <p className="m-fine">
-        © {year} {SITE.name}, {SITE.site}
-      </p>
+      <div className="footer-signature" aria-hidden="true">
+        NOAH KIM
+      </div>
+      <div className="footer-base">
+        <span>
+          © {new Date().getFullYear()} {SITE.name}
+        </span>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </footer>
   );
 }

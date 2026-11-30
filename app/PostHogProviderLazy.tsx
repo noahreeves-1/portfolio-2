@@ -13,11 +13,14 @@ export function PostHogProviderLazy({ children }: { children: React.ReactNode })
   const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setShouldLoad(true);
-    }, 100);
-
-    return () => clearTimeout(timer);
+    if (process.env.NODE_ENV !== "production" || !process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN) return;
+    const load = () => setShouldLoad(true);
+    if (typeof window.requestIdleCallback === "function") {
+      const idle = window.requestIdleCallback(load, { timeout: 1500 });
+      return () => window.cancelIdleCallback(idle);
+    }
+    const timer = window.setTimeout(load, 150);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Analytics mounts next to the page, never around it. Wrapping `children` in

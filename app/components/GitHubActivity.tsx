@@ -19,7 +19,7 @@ export async function GitHubActivity() {
   const weeks = Math.ceil((data.leadingBlanks + data.levels.length) / 7);
 
   return (
-    <section className="m-sec">
+    <section className="m-sec m-github">
       <SectionHead icon="github" title={GITHUB.title}>
         <a className="m-aside" href={GITHUB.url} {...EXTERNAL}>
           {GITHUB.user} <span aria-hidden="true">↗</span>
