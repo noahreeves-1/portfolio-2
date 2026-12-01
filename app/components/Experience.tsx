@@ -21,6 +21,7 @@ function CatalogEntry({ entry }: { entry: Entry }) {
       </div>
       <div className="catalog-info">
         <p>{entry.desc}</p>
+        {entry.credit && <p className="catalog-credit">{entry.credit}</p>}
         {study?.cover && (
           <>
             <Image

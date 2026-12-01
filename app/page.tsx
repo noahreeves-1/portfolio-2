@@ -12,11 +12,12 @@ import {
 import { ALL_CLIENTS, projectSlug } from "./content";
 import { ClientBelt } from "./components/ClientBelt";
 import { Intro } from "./components/Intro";
+import { HomeMotion } from "./components/HomeMotion";
 
 export default function Home() {
   const clients = ALL_CLIENTS.map(({ name }) => ({ name, slug: projectSlug(name) }));
   return (
-    <main id="main">
+    <HomeMotion>
       <Intro />
       <ClientBelt clients={clients} id="consulting" />
       <Approach />
@@ -29,6 +30,6 @@ export default function Home() {
       <Questions />
       <Writing />
       <ClientBelt clients={clients} />
-    </main>
+    </HomeMotion>
   );
 }

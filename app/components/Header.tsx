@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { MotionSetting } from "./MotionPreference";
 import { CAL_URL, INTRO, MENU, SITE, STUDIO_TIME, WORK_COUNT } from "../content";
 
 const timeFormat = new Intl.DateTimeFormat("en-US", {
@@ -85,6 +86,7 @@ export function Header() {
               </Link>
             ))}
           </nav>
+          <MotionSetting />
           <a className="text-link" href={CAL_URL}>
             {INTRO.cta.label} <span aria-hidden="true">↗</span>
           </a>

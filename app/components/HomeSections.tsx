@@ -40,12 +40,18 @@ function Chapter({ number, children }: { number: string; children: React.ReactNo
 export function Approach() {
   return (
     <section className="section approach frame" id="approach" aria-labelledby="approach-title">
-      <h2 id="approach-title" className="approach-lead">
-        <span className="approach-label">[My approach]</span> {APPROACH.lead}{" "}
-        <span className="muted">{APPROACH.detail}</span>
+      <h2 id="approach-title" className="approach-lead" data-reveal>
+        <span className="approach-sentence"><span><span className="approach-label">[My approach]</span> {APPROACH.lead}</span></span>{" "}
+        <span className="approach-sentence muted"><span>{APPROACH.detail}</span></span>
       </h2>
       <div className="approach-layout">
-        <Link className="founder-card" href="/about" aria-label="Read about Noah Kim">
+        <div className="approach-copy" data-reveal>
+          <p>{APPROACH.example}</p>
+          <Link className="text-link" href="/work/conin">
+            Read the Conin case study <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+        <Link className="founder-card" data-reveal href="/about" aria-label="Read about Noah Kim">
           <div className="founder-photo">
             <Image
               src="/assets/images/profile/noah-in-the-mountains.webp"
@@ -61,22 +67,6 @@ export function Approach() {
             <small>{HERO.byline}</small>
           </div>
         </Link>
-        <div className="approach-copy">
-          <blockquote>
-            <span className="quote-mark" aria-hidden="true">
-              “
-            </span>
-            {APPROACH.quote}”
-          </blockquote>
-          <div className="copy-columns">
-            {APPROACH.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <Link className="text-link" href="/about">
-            More about me <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
       </div>
     </section>
   );
