@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useMotionAllowed } from "./MotionPreference";
 import type { GeometryCollection, Topology } from "topojson-specification";
 
 interface TravelGlobeProps {
@@ -24,6 +25,7 @@ const PRELOAD_MARGIN = "600px";
 export function TravelGlobe({ visited, label }: TravelGlobeProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const visitedKey = visited.join(",");
+  const allowed = useMotionAllowed();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -110,7 +112,6 @@ export function TravelGlobe({ visited, label }: TravelGlobeProps) {
         context.stroke();
       };
 
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let onScreen = false;
       let frame = 0;
       let previous: number | null = null;
@@ -128,7 +129,7 @@ export function TravelGlobe({ visited, label }: TravelGlobeProps) {
         frame = requestAnimationFrame(tick);
       };
       const spin = () => {
-        if (reduceMotion || frame || !onScreen) return;
+        if (!allowed || frame || !onScreen) return;
         previous = null;
         frame = requestAnimationFrame(tick);
       };
@@ -147,7 +148,7 @@ export function TravelGlobe({ visited, label }: TravelGlobeProps) {
           Math.max(-MAX_TILT_DEG, Math.min(MAX_TILT_DEG, tilt)),
         ]);
         drag = { x: event.clientX, y: event.clientY };
-        if (reduceMotion) draw();
+        if (!allowed) draw();
       };
       const onPointerEnd = () => {
         drag = null;
@@ -207,7 +208,7 @@ export function TravelGlobe({ visited, label }: TravelGlobeProps) {
       preload.disconnect();
       teardown();
     };
-  }, [visitedKey]);
+  }, [visitedKey, allowed]);
 
   return <canvas ref={canvasRef} className="m-globe" role="img" aria-label={label} />;
 }

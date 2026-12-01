@@ -56,6 +56,7 @@ export function ProjectCard({ study, index }: { study: CaseStudy; index: number 
     <Link
       prefetch={false}
       className="project-card"
+      data-reveal
       aria-label={`Read the ${study.name} case study`}
       href={`/work/${study.slug}`}
     >

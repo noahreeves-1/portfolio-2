@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { MotionPreference } from "./components/MotionPreference";
 import { HERO, SOCIAL_IMAGE } from "./content";
 import { PostHogProviderLazy } from "./PostHogProviderLazy";
 import "./globals.css";
@@ -30,12 +31,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body id="top" className={`${inter.variable} ${jetbrainsMono.variable} monument-scope`}>
         <PostHogProviderLazy>
-          <Header />
-          {children}
-          <Footer />
+          <MotionPreference>
+            <Header />
+            {children}
+            <Footer />
+          </MotionPreference>
         </PostHogProviderLazy>
       </body>
     </html>

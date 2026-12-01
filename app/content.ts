@@ -63,6 +63,7 @@ export interface Entry {
   readonly name: string;
   readonly when: string;
   readonly desc: string;
+  readonly credit?: string;
   readonly stack?: readonly string[];
   readonly url?: string;
   readonly current?: boolean;
@@ -125,6 +126,7 @@ export const CLIENT_WORK: {
         startMonth: "2026-10",
         when: "Oct 2026 - now",
         desc: "An iOS app for buying a better seat at a discount once a live event has started.",
+        credit: "Backend lead · In development",
         stack: ["Swift", "NestJS", "Postgres"],
         current: true,
       },
@@ -331,19 +333,15 @@ export const HERO = {
   since: "Building since 2021",
   role: "Product engineer",
   byline: "Co-founder of Dx-Chart",
-  statement: "Accenture management consultant turned founder. I build AI-native tools for clinics and real estate investors. I lead the backend for Crawler, an NYC happy-hour app with 10,000+ monthly users.",
+  statement: "Accenture management consultant turned software engineer. I build AI-native tools across healthcare, real estate, and consumer tech. I lead the backend for Crawler, an NYC happy-hour app with 10,000+ monthly users.",
 };
 
 export const STUDIO_TIME = { location: "Los Angeles (CA)", timeZone: "America/Los_Angeles" };
 
 export const APPROACH = {
-  lead: "Show me the workaround.",
-  detail: "The chart a clinician finishes after hours. The order buried in an email thread. That’s where I start building.",
-  quote: "At Accenture I learned to ask who makes the decision and what they need to know. Building my own companies added a third question. What can we put in their hands this week?",
-  paragraphs: [
-    "At Dx-Chart, that meant following one acupuncture visit all the way into the signed note. The clinical details belong in the chart first. AI can draft from them, and the practitioner gets the final say.",
-    "At Knoxlabs, the starting point was an inbox handling $600K in orders a year. A buyer needed to place an order and see what happened next. That became the first job of the portal.",
-  ],
+  lead: "I work directly with founders on product architecture and engineering.",
+  detail: "I design the data model, decide where AI fits, and build the systems that take a product into production.",
+  example: "Conin set out to screen every residential property in New York City. We had 12 million rows of property data, with 1,200 columns per row. When I joined, the pipeline had never returned a citywide result, and the team couldn’t tell where it was getting stuck. I rebuilt it from the ground up. A full citywide analysis now takes about 24 hours.",
   caption: "Muffin at LA Tech Week",
   location: "Santa Monica, 2024",
 };
@@ -413,7 +411,7 @@ export const CLIENT_STORIES: readonly ClientPerspective[] = [
   {
     project: "Knoxlabs", person: "Taron Khachatryan", photo: "/assets/images/clients/taron-khachatryan.webp",
     headline: "Two weeks from the first call to a working prototype.",
-    story: "Taron spent half an hour showing me why a single hardware order could take his team 20 to 30 messages. He liked how quickly he could try the ordering flow himself. My development partner and I refined it with his solutions engineer and launched in three months. Partners now place their own orders, and Taron’s team can get on with shipping them.",
+    story: "On our first call, Taron described why a single hardware order could take his team 20 to 30 messages. He liked how quickly he could try the ordering flow himself. My development partner and I refined it with his solutions engineer and launched in three months. Partners now place their own orders, and Taron’s team can get on with shipping them.",
   },
   {
     project: "Crawler", person: "Caroline Sebastian", photo: "/assets/images/clients/caroline-sebastian.webp",
@@ -436,7 +434,7 @@ export const CLIENT_LOGOS: Record<string, string> = {
 // Add a photo to a credit to display it in place of the product mark.
 export const HERO_CLIENTS: readonly { name: string; photo?: string }[] = [
   ...CLIENT_STORIES.map(({ project, photo }) => ({ name: project, photo })),
-  { name: "Invenboost" },
+  { name: "Invenboost", photo: "/assets/images/clients/adam-zatar.webp" },
 ];
 
 export const ALL_CLIENTS = [...CLIENT_WORK.org.entries, ...CLIENT_WORK.entries];
@@ -516,7 +514,7 @@ export const CASES: readonly CaseStudy[] = [
     lead: "Moving a $600K annual ordering workflow out of the inbox.",
     brief: "A single VR hardware order could take 20 to 30 Slack messages and emails. Taron wanted partners to place and track their own orders so his fulfillment team could focus on preparing shipments.",
     decisions: [
-      { title: "Put a prototype in the buyer’s hands.", text: "Taron walked us through the ordering process in one 30-minute call. Two weeks later, we had a working prototype. My development partner and I iterated with his solutions engineer and launched the MVP in three months." },
+      { title: "Put a prototype in the buyer’s hands.", text: "Taron described the ordering problem on our first 30-minute call. Two weeks later, we had a working prototype. My development partner and I iterated with his solutions engineer and launched the MVP in three months." },
       { title: "Give the buyer a choice at the door.", text: "The portal distinguishes between buyers who know the hardware they need and buyers who still want help choosing it. Both paths start an order the team can track." },
       { title: "Meet partners where they sell.", text: "I connected order management with HubSpot and made the ordering module embeddable. Vendors could offer the same workflow on their own sites." },
     ],
